@@ -1,0 +1,3 @@
+{"id":"awake","kind":"toggle",
+ "state":"pgrep -f '[V]amoraAwake' >/dev/null && echo on || echo off",
+ "on":"systemd-inhibit --what=idle:sleep --who=VamoraAwake --why='Keep awake' sleep infinity","off":"pkill -f '[V]amoraAwake'","interval":2000}

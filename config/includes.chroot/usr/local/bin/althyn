@@ -1,16 +1,25 @@
 #!/bin/sh
 #
 # Althyn session launcher.
-#   althyn              -> Wayland session (labwc + swaybg)
+#   althyn              -> Wayland session (althyn-core + swaybg)
 #   althyn --run-x11    -> X11 compat session (openbox + feh + picom)
 #
-# vamora-statusbar, vamora-homescreen, and vamora-dock need to know which
+# althyn-bar, althyn-home, and althyn-dock need to know which
 # protocol to speak for layer-shell placement (pinning/reserving screen
-# space), so they take --run-x11 when the session is X11. vamora-welcome
+# space), so they take --run-x11 when the session is X11. althyn-setup
 # is just a plain fullscreen setup screen with no layer/space allocation,
 # so it never needs the flag — it auto-detects and runs the same either way.
 #
-# vamora-powermenu is never autostarted here — it's the shutdown/restart
+# TV and watch (VamoraSys device.form_factor = tv / watch) are not a regular
+# desktop: no bar, home or dock, no first-run setup. Only the base layer runs
+# (X11: openbox + feh + picom, Wayland: althyn-core + swaybg) plus ONE
+# full-screen UI, installed separately on purpose:
+#   tv    -> althyn-tv     (X11: althyn-tv --run-x11)
+#   watch -> althyn-watch  (X11: althyn-watch --run-x11)
+# If that UI is not installed, althyn-error is shown instead (Open settings /
+# Log out). ALTHYN_FORM_FACTOR=tv|watch|... overrides the detection for testing.
+#
+# althyn-power is never autostarted here — it's the shutdown/restart
 # menu, invoked on demand (keybind/menu item), not part of session startup.
 
 set -u
@@ -30,8 +39,9 @@ for arg in "$@"; do
     --run-x11) RUN_X11=1 ;;
     -h|--help)
       echo "Usage: althyn [--run-x11]"
-      echo "  (no args)     Wayland session (labwc + swaybg)"
+      echo "  (no args)     Wayland session (althyn-core + swaybg)"
       echo "  --run-x11     X11 compat session (openbox + feh + picom)"
+      echo "  TV / watch devices run only althyn-tv / althyn-watch on top of that."
       exit 0
       ;;
   esac
@@ -45,6 +55,40 @@ mkdir -p "$RUNNER_DIR"
 FIRST_RUN=0
 [ -f "$FIRST_RUN_MARKER" ] || FIRST_RUN=1
 
+# Device form factor. VamoraSys is the source of truth (same as althyn-common);
+# no vamorasys or no answer means a normal desktop.
+form_factor() {
+  command -v vamorasys >/dev/null 2>&1 || { echo desktop; return; }
+  ff=$(vamorasys device get form_factor 2>/dev/null | sed '/^[[:space:]]*$/d' | tail -n 1 | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+  echo "${ff:-desktop}"
+}
+FORM_FACTOR="${ALTHYN_FORM_FACTOR:-$(form_factor)}"
+echo "althyn: form factor: $FORM_FACTOR"
+
+# KIOSK = the single full-screen UI that replaces bar + home + dock.
+KIOSK=""
+KIOSK_ERR_ARGS=""
+case "$FORM_FACTOR" in
+  tv)    KIOSK=althyn-tv ;;
+  watch) KIOSK=althyn-watch ;;
+esac
+if [ -n "$KIOSK" ] && ! command -v "$KIOSK" >/dev/null 2>&1; then
+  echo "althyn: '$KIOSK' is not installed — showing althyn-error instead."
+  KIOSK_ERR_ARGS="--title 'UI not installed' --message '$KIOSK is not installed on this $FORM_FACTOR. Install it, or change the device type in Settings.'"
+  KIOSK=althyn-error
+fi
+
+# Command line that starts the kiosk UI. $1 = 1 for X11 (adds --run-x11).
+kiosk_cmd() {
+  if [ "$KIOSK" = althyn-error ]; then
+    echo "althyn-error $KIOSK_ERR_ARGS"
+  elif [ "${1:-0}" -eq 1 ]; then
+    echo "$KIOSK --run-x11"
+  else
+    echo "$KIOSK"
+  fi
+}
+
 need() {
   command -v "$1" >/dev/null 2>&1 || {
     echo "althyn: '$1' not found on PATH — session cannot start."
@@ -52,15 +96,15 @@ need() {
   }
 }
 
-# Runs vamora-welcome to completion before starting vamora-homescreen on the
+# Runs althyn-setup to completion before starting althyn-home on the
 # very first run (so the homescreen animation begins right after welcome
 # finishes); on later runs homescreen just starts immediately.
 # $1 = extra flag to pass to homescreen only (e.g. --run-x11), may be empty.
 start_homescreen() {
   if [ "$FIRST_RUN" -eq 1 ]; then
-    ( vamora-welcome && vamora-homescreen ${1:+"$1"} ) &
+    ( althyn-setup && althyn-home ${1:+"$1"} ) &
   else
-    vamora-homescreen ${1:+"$1"} &
+    althyn-home ${1:+"$1"} &
   fi
 }
 
@@ -69,13 +113,20 @@ if [ "$RUN_X11" -eq 1 ]; then
   need openbox-session
   need feh
   need picom
-  need vamora-welcome
-  need vamora-statusbar
-  need vamora-homescreen
-  need vamora-dock
+  if [ -n "$KIOSK" ]; then
+    need "$KIOSK"
+  else
+    need althyn-setup
+    need althyn-bar
+    need althyn-home
+    need althyn-dock
+  fi
 
   export XDG_SESSION_TYPE=x11
   export XDG_CURRENT_DESKTOP=Vamora
+
+  command -v dbus-update-activation-environment >/dev/null 2>&1 &&
+    dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 
   openbox-session &
   WM_PID=$!
@@ -86,52 +137,112 @@ if [ "$RUN_X11" -eq 1 ]; then
   fi
 
   feh --bg-fill "$WALLPAPER" &
-  picom &
 
-  start_homescreen --run-x11
-  vamora-statusbar --run-x11 &
-  vamora-dock --run-x11 &
+  # Compositor: GPU (GLX) first, CPU (xrender) only when GLX is unusable.
+  # picom >= 12 refuses to start without an explicit backend and its xrender
+  # default composites on the CPU. install.sh puts a GLX config in
+  # /etc/VamoraSys/althyn; with no config (running from the repo) ask for GLX
+  # on the command line.
+  PICOM_CONF="${VAMORA_PICOM_CONF:-/etc/VamoraSys/althyn/picom.conf}"
+  if [ -r "$PICOM_CONF" ]; then
+    picom --backend glx --config "$PICOM_CONF" &
+  else
+    picom --backend glx &
+  fi
+  PICOM_PID=$!
+  # GLX needs a working DRI driver; if picom died, keep the session usable
+  # with the CPU backend instead of running without a compositor at all.
+  sleep 1
+  if kill -0 "$PICOM_PID" 2>/dev/null; then
+    echo "althyn: picom using GLX (GPU compositing)"
+  else
+    echo "althyn: picom GLX backend failed, falling back to xrender (software)"
+    picom --backend xrender &
+  fi
+
+  # Settings daemon: apps read settings from it and get told when one changes.
+  command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &
+
+  # First run: the welcome screen owns the display, so the bar and dock
+  # only start after it finishes (nothing to reveal by touching the edges).
+  if [ -n "$KIOSK" ]; then
+    # TV / watch: just the one full-screen UI.
+    eval "$(kiosk_cmd 1)" &
+  elif [ "$FIRST_RUN" -eq 1 ]; then
+    ( althyn-setup; althyn-home --run-x11 & althyn-bar --run-x11 & althyn-dock --run-x11 & wait ) &
+  else
+    althyn-home --run-x11 &
+    althyn-bar --run-x11 &
+    althyn-dock --run-x11 &
+  fi
 else
   # ---- Wayland session ----
-  need labwc
+  # Althyn's own compositor (compositor/, installed by install.sh as
+  # althyn-core). It takes a startup script (-s) that runs once it is ready.
+  COMPOSITOR=althyn-core
+  need "$COMPOSITOR"
   need swaybg
-  need vamora-welcome
-  need vamora-statusbar
-  need vamora-homescreen
-  need vamora-dock
+  if [ -n "$KIOSK" ]; then
+    need "$KIOSK"
+  else
+    need althyn-setup
+    need althyn-bar
+    need althyn-home
+    need althyn-dock
+  fi
 
   export XDG_SESSION_TYPE=wayland
   export XDG_CURRENT_DESKTOP=Vamora
 
-  # labwc only sets WAYLAND_DISPLAY inside its own process — clients we'd
+  # The compositor only sets WAYLAND_DISPLAY inside its own process — clients we'd
   # launch from this script wouldn't inherit it and would fail to connect.
-  # labwc's -s/--startup runs a command once the compositor (and its
+  # The compositor's -s/--startup runs a command once it (and its
   # environment) is actually ready, so build that command as a small script
-  # and hand it to labwc directly instead of racing to launch clients here.
+  # and hand it to the compositor directly instead of racing to launch
+  # clients here.
   STARTUP_SCRIPT="$RUNNER_DIR/wayland-startup.sh"
   {
     echo '#!/bin/sh'
+    # D-Bus / systemd activated apps (GNOME Terminal, Nautilus, portals) don't
+    # inherit this shell's environment: hand them the compositor's display.
+    echo 'command -v dbus-update-activation-environment >/dev/null 2>&1 && dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE'
     echo "swaybg -i \"$WALLPAPER\" -m fill &"
-    if [ "$FIRST_RUN" -eq 1 ]; then
-      echo 'vamora-welcome && vamora-homescreen &'
+    if [ -n "$KIOSK" ]; then
+      # TV / watch: just the one full-screen UI.
+      echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'
+      echo "$(kiosk_cmd 0) &"
+    elif [ "$FIRST_RUN" -eq 1 ]; then
+      # Welcome screen first: no status bar, no dock (so no bottom-edge
+      # reveal either) until it finishes.
+      echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'
+      echo 'althyn-setup; althyn-home & althyn-bar & althyn-dock & wait'
     else
-      echo 'vamora-homescreen &'
+      echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'
+      echo 'althyn-home &'
+      echo 'althyn-bar &'
+      echo 'althyn-dock &'
     fi
-    echo 'vamora-statusbar &'
-    echo 'vamora-dock &'
   } > "$STARTUP_SCRIPT"
   chmod +x "$STARTUP_SCRIPT"
 
-  labwc -s "$STARTUP_SCRIPT" &
+  # Some GPU drivers (notably Intel i915/xe here) corrupt the screen during
+  # animated compositing when Smithay assigns overlay/direct-scanout planes.
+  # Default to GPU-compositing everything on the primary plane; override
+  # with VAMORA_NO_PLANES=0 when testing hardware plane scanout.
+  : "${VAMORA_NO_PLANES:=1}"
+  export VAMORA_NO_PLANES
+
+  "$COMPOSITOR" -s "$STARTUP_SCRIPT" &
   WM_PID=$!
   sleep 1
   if ! kill -0 "$WM_PID" 2>/dev/null; then
-    echo "althyn: labwc exited immediately — check its output above."
+    echo "althyn: $COMPOSITOR exited immediately — check its output above."
     exit 1
   fi
 fi
 
-touch "$FIRST_RUN_MARKER"
+# Only a desktop session runs the welcome screen, so only it counts as first run.
+[ -n "$KIOSK" ] || touch "$FIRST_RUN_MARKER"
 
 # Session ends when the WM exits
 wait "$WM_PID"

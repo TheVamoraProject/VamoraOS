@@ -31,6 +31,14 @@ polkitd
 seatd
 
 # Graphics
+# Intel/AMD GPU firmware (i915/xe DMC, GuC, HuC, amdgpu, ...), needed for
+# stable modesetting and power management on real hardware.
+firmware-intel-graphics
+firmware-intel-misc
+firmware-amd-graphics
+firmware-misc-nonfree
+intel-microcode
+amd64-microcode
 libegl1
 libgl1
 libglx0

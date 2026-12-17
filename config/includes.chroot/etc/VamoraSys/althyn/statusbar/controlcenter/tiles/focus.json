@@ -1,0 +1,3 @@
+{"id":"focus","kind":"toggle",
+ "state":"[ -e $HOME/.VamoraSys/althyn/statusbar/dnd ] && echo on || echo off",
+ "on":"mkdir -p $(dirname $HOME/.VamoraSys/althyn/statusbar/dnd) && touch $HOME/.VamoraSys/althyn/statusbar/dnd","off":"rm -f $HOME/.VamoraSys/althyn/statusbar/dnd","interval":1500}

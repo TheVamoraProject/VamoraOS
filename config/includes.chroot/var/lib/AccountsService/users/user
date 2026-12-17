@@ -1,4 +1,5 @@
 [User]
-Session=vamora
-XSession=vamora
+Session=session.vamora.althyn
+XSession=session.vamora.althyn
+SessionType=wayland
 SystemAccount=false

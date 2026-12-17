@@ -1,0 +1,3 @@
+{"id":"wifi","kind":"toggle",
+ "state":"nmcli -t -f WIFI g 2>/dev/null | grep -q enabled && echo on || echo off",
+ "on":"nmcli radio wifi on","off":"nmcli radio wifi off","interval":3000}

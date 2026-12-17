@@ -1,0 +1,5 @@
+QMAKE_PRL_TARGET = libqmlassetdownloaderplugin.a
+QMAKE_PRL_CONFIG = static
+QMAKE_PRL_VERSION = 6.8.2
+QMAKE_PRL_LIBS = $$[QT_INSTALL_PREFIX]/lib/x86_64-linux-gnu/qt6/qml/Assets/Downloader/objects-None/QmlAssetDownloader_resources_1/.qt/rcc/qrc_qmake_Assets_Downloader_init.cpp.o $$[QT_INSTALL_LIBS]/qt6/qml/Assets/Downloader/libqmlassetdownloaderplugin.a $$[QT_INSTALL_LIBS]/libQt6QmlAssetDownloader.a $$[QT_INSTALL_LIBS]/libQt6ExamplesAssetDownloader.a $$[QT_INSTALL_LIBS]/libQt6Concurrent.so $$[QT_INSTALL_LIBS]/libQt6Qml.so $$[QT_INSTALL_LIBS]/libQt6Network.so $$[QT_INSTALL_LIBS]/libQt6Core.so
+QMAKE_PRL_LIBS_FOR_CMAKE = $$[QT_INSTALL_PREFIX]/lib/x86_64-linux-gnu/qt6/qml/Assets/Downloader/objects-None/QmlAssetDownloader_resources_1/.qt/rcc/qrc_qmake_Assets_Downloader_init.cpp.o;$$[QT_INSTALL_LIBS]/qt6/qml/Assets/Downloader/libqmlassetdownloaderplugin.a;$$[QT_INSTALL_LIBS]/libQt6QmlAssetDownloader.a;$$[QT_INSTALL_LIBS]/libQt6ExamplesAssetDownloader.a;$$[QT_INSTALL_LIBS]/libQt6Concurrent.so;$$[QT_INSTALL_LIBS]/libQt6Qml.so;$$[QT_INSTALL_LIBS]/libQt6Network.so;$$[QT_INSTALL_LIBS]/libQt6Core.so

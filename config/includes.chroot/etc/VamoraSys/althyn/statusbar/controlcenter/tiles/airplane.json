@@ -1,0 +1,3 @@
+{"id":"airplane","kind":"toggle",
+ "state":"rfkill list 2>/dev/null | grep -q 'Soft blocked: no' && echo off || echo on",
+ "on":"rfkill block all","off":"rfkill unblock all","interval":3000}

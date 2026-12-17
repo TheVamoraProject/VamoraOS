@@ -1,0 +1,3 @@
+{"id":"brightness","kind":"slider","min":1,
+ "state":"althyn-hotkey brightness-state",
+ "set":"althyn-hotkey brightness-set {value}","interval":3000}

@@ -1,0 +1,3 @@
+{"id":"bluetooth","kind":"toggle",
+ "state":"bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off",
+ "on":"bluetoothctl power on","off":"bluetoothctl power off","interval":3000}

@@ -35,6 +35,12 @@ x11-utils
 xauth
 
 # Graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-amd-graphics
+firmware-misc-nonfree
+intel-microcode
+amd64-microcode
 libegl1
 libgl1
 libglx0

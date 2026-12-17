@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Vamora Althyn
+Comment=Vamora desktop enviroment for wayland
+Exec=/usr/local/bin/althyn
+Type=Application
+DesktopNames=Althyn

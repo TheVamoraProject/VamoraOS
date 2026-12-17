@@ -2,16 +2,15 @@ VMF_VERSION="1"
 
 AL_NAME="VamoraOS"
 NAME="VamoraOS"
-PRETTY_NAME="VamoraOS Pre-Alpha 3.1"
+PRETTY_NAME="VamoraOS Olympus"
 
 ID="vamora"
 ID_LIKE="linux"
 
-VERSION_ID="0.3.1"
-VERSION="Pre-Alpha 3.1 (Edgeon)"
-VERSION_CODENAME=edgeon
+VERSION_ID="0.4"
+VERSION="Alpha (Olympus)"
+VERSION_CODENAME=olympus
 
-VERSION_CODENAME="Edgeon"
 
 HOME_URL="https://vamora.vercel.app"
 DOCUMENTATION_URL="https://vamora.vercel.app/docs"
@@ -25,5 +24,5 @@ ANSI_COLOR="38;2;99;102;241"
 ARCHITECTURE="aarch64"
 KERNEL="Linux 6.1.0-37-arm64"
 
-BUILD_ID="7"
+BUILD_ID="9"
 CHANNEL="alpha"

@@ -1,0 +1,3 @@
+{"id":"saver","kind":"toggle",
+ "state":"powerprofilesctl get 2>/dev/null | grep -q power-saver && echo on || echo off",
+ "on":"powerprofilesctl set power-saver","off":"powerprofilesctl set balanced","interval":5000}

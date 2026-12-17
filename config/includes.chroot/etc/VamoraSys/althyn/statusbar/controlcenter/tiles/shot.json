@@ -1,0 +1,2 @@
+{"id":"shot","kind":"button",
+ "run":"d=$HOME/Pictures/Screenshots; mkdir -p \"$d\"; f=\"$d/$(date +%F_%H-%M-%S).png\"; sleep 1; grim \"$f\" 2>/dev/null || scrot \"$f\" 2>/dev/null || import -window root \"$f\""}

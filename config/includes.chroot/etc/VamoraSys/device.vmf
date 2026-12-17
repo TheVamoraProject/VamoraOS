@@ -1,0 +1,9 @@
+# /etc/VamoraSys/device.vmf
+# WARNING: A WRONG VALUE IN THIS FILE CAN MAKE APPS ADAPT BADLY TO THIS DEVICE (SCREEN LAYOUT, ANIMATIONS, PERFORMANCE)
+# Only change it if you know what this device is. Delete this file to go back to automatic detection.
+# Written by `vamorasys device setup`. Same syntax as vamora-release.vmf.
+# `vamorasys device status` shows what each value means and where it came from.
+
+VMF_VERSION="1"
+# FORM_FACTOR is not set: detected from the hardware
+# TIER is not set: estimated from RAM and CPU

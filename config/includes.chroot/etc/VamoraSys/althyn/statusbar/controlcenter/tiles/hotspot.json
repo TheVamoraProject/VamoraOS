@@ -1,0 +1,3 @@
+{"id":"hotspot","kind":"toggle",
+ "state":"nmcli -t -f NAME connection show --active 2>/dev/null | grep -qx Hotspot && echo on || echo off",
+ "on":"nmcli device wifi hotspot","off":"nmcli connection down Hotspot","interval":3000}

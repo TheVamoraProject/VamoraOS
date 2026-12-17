@@ -1,8 +1,8 @@
-PRETTY_NAME="VamoraOS Pre-Alpha 3.1"
+PRETTY_NAME="VamoraOS Olympus"
 NAME="VamoraOS"
-VERSION_ID="0.3.1"
-VERSION="Pre-Alpha 3.1"
-VERSION_CODENAME=edgeon
+VERSION_ID="0.4"
+VERSION="Alpha 1"
+VERSION_CODENAME=olympus
 DEBIAN_VERSION_FULL=13.5
 ID=vamora
 HOME_URL="https://vamora.vercel.app/"

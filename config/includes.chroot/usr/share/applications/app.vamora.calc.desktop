@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Calculator
+Comment=Vamora Calculator
+Exec=/usr/local/bin/althyn-calc
+Icon=app.vamora.calc
+Terminal=false
+VamoraPackage=app.vamora.calc
+BGColor=#2563EB
+Categories=Utility;Calculator;

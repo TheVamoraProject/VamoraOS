@@ -1,0 +1,3 @@
+{"id":"volume","kind":"slider",
+ "state":"wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf \"%d\", $2*100}'",
+ "set":"wpctl set-volume @DEFAULT_AUDIO_SINK@ {value}%","interval":1500}
