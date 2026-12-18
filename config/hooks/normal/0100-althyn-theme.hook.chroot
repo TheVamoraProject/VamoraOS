@@ -60,9 +60,10 @@ else
 fi
 
 # ── fonts ────────────────────────────────────────────────────────────
-# Both rc.xml files ask for Inter; includes.chroot dropped the TTFs under
-# /usr/share/fonts/truetype/inter, this just makes fontconfig see them.
+# The UI now uses Instrument Sans (with Inter kept as an alias/fallback in
+# /etc/fonts/conf.d/10-vamora-instrument-sans.conf). includes.chroot dropped
+# both font sets; refresh their caches so fontconfig sees them at first login.
 if command -v fc-cache >/dev/null 2>&1; then
-    fc-cache -f /usr/share/fonts/truetype/inter >/dev/null
-    echo "P: font cache refreshed for Inter"
+    fc-cache -f /usr/share/fonts/truetype/inter /usr/share/fonts/truetype/instrument-sans >/dev/null
+    echo "P: font cache refreshed for Inter and Instrument Sans"
 fi

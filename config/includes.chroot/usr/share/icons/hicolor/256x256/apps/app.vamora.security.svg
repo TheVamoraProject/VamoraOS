@@ -1,0 +1,24 @@
+<svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="300" fill="url(#paint0_linear_251_386)"/>
+<g filter="url(#filter0_d_251_386)">
+<path d="M150.5 73H204.599C214.904 73 223.257 81.3537 223.257 91.6585V153.243C223.257 193.425 190.683 226 150.5 226V226V73Z" fill="white"/>
+<path d="M150.5 73H96.4011C86.0962 73 77.7425 81.3537 77.7425 91.6585V153.243C77.7425 193.425 110.317 226 150.5 226V226V73Z" fill="white"/>
+<path d="M154.33 105.979C154.859 106.187 155.32 106.591 155.647 107.135C155.974 107.679 156.15 108.334 156.15 109.006V135.548H174.591C175.077 135.548 175.553 135.71 175.968 136.017C176.382 136.324 176.718 136.763 176.939 137.287C177.16 137.81 177.256 138.398 177.218 138.983C177.18 139.569 177.008 140.131 176.723 140.606L148.623 187.319C148.296 187.864 147.835 188.269 147.306 188.477C146.777 188.685 146.207 188.686 145.678 188.478C145.149 188.271 144.688 187.866 144.36 187.322C144.033 186.779 143.857 186.123 143.856 185.451V158.909H125.416C124.929 158.91 124.452 158.748 124.037 158.441C123.622 158.134 123.285 157.694 123.064 157.169C122.843 156.645 122.747 156.057 122.786 155.471C122.824 154.884 122.997 154.322 123.283 153.847L151.383 107.134C151.711 106.589 152.172 106.185 152.702 105.977C153.231 105.77 153.801 105.77 154.33 105.979Z" fill-rule="evenodd" clip-rule="evenodd" fill="#008D03"/>
+</g>
+<defs>
+<filter id="filter0_d_251_386" x="73.7422" y="70" width="153.516" height="161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_251_386"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_251_386" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_251_386" x1="150" y1="-6.44532" x2="149.471" y2="299.999" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FF09"/>
+<stop offset="1" stop-color="#009600"/>
+</linearGradient>
+</defs>
+</svg>

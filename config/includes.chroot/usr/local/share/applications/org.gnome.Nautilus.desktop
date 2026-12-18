@@ -228,9 +228,9 @@ Keywords[zh_TW]=folder;manager;explore;disk;filesystem;nautilus;資料夾;管理
 Keywords=folder;manager;explore;disk;filesystem;nautilus;
 Exec=nautilus --new-window %U
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
-Icon=/etc/VamoraSys/alpha-temp/icons/files.png
+Icon=app.vamora.files
 Terminal=false
-VamoraPackage=org.gnome.nautilus
+VamoraPackage=Vamora files
 Type=Application
 DBusActivatable=true
 StartupNotify=true

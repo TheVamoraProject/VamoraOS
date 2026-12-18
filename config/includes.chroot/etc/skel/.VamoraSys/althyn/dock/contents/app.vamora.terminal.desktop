@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Terminal
+Comment=Althyn terminal emulator
+Exec=/usr/local/bin/althyn-terminal
+Icon=app.vamora.terminal
+Terminal=false
+VamoraPackage=app.vamora.terminal
+BGColor=#0F172A
+Categories=System;TerminalEmulator;

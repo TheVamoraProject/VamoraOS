@@ -1,0 +1,22 @@
+<svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="300" fill="#BF2600"/>
+<g filter="url(#filter0_i_251_373)">
+<path d="M200.854 128.357L165.334 140.186V192.166C165.332 199.857 162.76 207.327 158.026 213.388C153.293 219.45 146.67 223.757 139.21 225.624C131.749 227.491 123.878 226.812 116.848 223.694C109.817 220.576 104.03 215.198 100.405 208.415C96.781 201.632 95.5269 193.832 96.8425 186.254C98.1582 178.677 101.968 171.756 107.667 166.592C113.366 161.427 120.627 158.315 128.297 157.749C135.967 157.184 143.606 159.197 150.001 163.47V107.388C150.001 102.561 151.519 97.8567 154.341 93.9407C157.163 90.0247 161.146 87.0958 165.725 85.5689L196.2 75.4106C197.929 74.8348 199.769 74.6781 201.57 74.9531C203.371 75.2281 205.081 75.9271 206.559 76.9925C208.037 78.0579 209.24 79.4591 210.071 81.0809C210.901 82.7026 211.334 84.4984 211.334 86.3202V113.805C211.335 117.024 210.324 120.161 208.443 122.773C206.562 125.384 203.907 127.338 200.854 128.357Z" fill="url(#paint0_linear_251_373)"/>
+</g>
+<defs>
+<filter id="filter0_i_251_373" x="96.334" y="74.8213" width="115" height="155.835" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_251_373"/>
+</filter>
+<linearGradient id="paint0_linear_251_373" x1="153.834" y1="74.8213" x2="154.076" y2="200.949" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

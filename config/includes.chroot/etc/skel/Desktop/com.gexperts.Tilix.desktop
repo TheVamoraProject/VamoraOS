@@ -94,7 +94,7 @@ BGColor=#151515
 Type=Application
 StartupNotify=true
 Categories=System;TerminalEmulator;X-GNOME-Utilities;
-Icon=/etc/VamoraSys/alpha-temp/icons/terminal.png
+Icon=app.vamora.terminal
 DBusActivatable=true
 Actions=new-window;new-session;preferences;
 
