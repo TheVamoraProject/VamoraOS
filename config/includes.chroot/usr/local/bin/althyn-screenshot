@@ -1,0 +1,33 @@
+#!/bin/sh
+# Takes a screenshot into ~/Pictures/Screenshots and copies it to the clipboard. Run by the Print Screen key
+# (through althyn-hotkey). On Wayland, grim run from here does not show the
+# compositor's permission card (see compositor/src/capture.rs).
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir" || exit 1
+file="$dir/$(date +%F_%H-%M-%S).png"
+
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+  grim "$file"
+elif command -v scrot >/dev/null 2>&1; then
+  scrot "$file"
+else
+  import -window root "$file"
+fi
+
+if [ -s "$file" ]; then
+  title="Screenshot saved"
+  if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    command -v wl-copy >/dev/null 2>&1 && wl-copy --type image/png < "$file" &&
+      title="Screenshot saved and copied"
+  else
+    command -v xclip >/dev/null 2>&1 &&
+      xclip -selection clipboard -t image/png -i "$file" &&
+      title="Screenshot saved and copied"
+  fi
+  command -v notify-send >/dev/null 2>&1 &&
+    notify-send -a Althyn "$title" "${file##*/}"
+  exit 0
+fi
+command -v notify-send >/dev/null 2>&1 &&
+  notify-send -a Althyn "Screenshot failed" "Is grim (Wayland) or scrot (X11) installed?"
+exit 1

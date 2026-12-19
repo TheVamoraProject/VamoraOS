@@ -1,0 +1,29 @@
+#!/bin/sh
+# Toggles a screen recording into ~/Videos/Recordings (Wayland, wf-recorder):
+# run it once to start, again to stop.
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/althyn-screenrecord.pid"
+say() {
+  echo "$1: $2"
+  command -v notify-send >/dev/null 2>&1 && notify-send -a Althyn "$1" "$2"
+}
+
+pid=$(cat "$pidfile" 2>/dev/null)
+if [ -n "$pid" ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = wf-recorder ]; then
+  kill -INT "$pid"
+  exit 0
+fi
+
+command -v wf-recorder >/dev/null 2>&1 || { say "Screen recording" "wf-recorder is not installed"; exit 127; }
+dir="${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
+mkdir -p "$dir" || exit 1
+file="$dir/$(date +%F_%H-%M-%S).mp4"
+
+wf-recorder -f "$file" -x yuv420p &
+pid=$!
+echo "$pid" > "$pidfile"
+trap 'kill -INT "$pid" 2>/dev/null' INT TERM
+wait "$pid"
+# a trapped signal interrupts `wait`: wait again so the file gets finalised
+while kill -0 "$pid" 2>/dev/null; do wait "$pid"; done
+rm -f "$pidfile"
+if [ -s "$file" ]; then say "Recording saved" "${file##*/}"; else say "Screen recording" "Recording failed"; fi

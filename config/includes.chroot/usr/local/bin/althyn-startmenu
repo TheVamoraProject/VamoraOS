@@ -1,0 +1,10 @@
+#!/bin/sh
+# Opens or closes the Althyn start menu without clicking.
+# usage: althyn-startmenu [open|toggle|close] [popup|center|maximized]
+action="${1:-open}"; mode="${2:-popup}"
+dest="service.vamora.althyn.startmenu"; path="/service/vamora/althyn/startmenu"
+case "$action" in
+  close) exec busctl --user call "$dest" "$path" "$dest" Close ;;
+  open|toggle) exec busctl --user call "$dest" "$path" "$dest" "$(echo "$action" | sed 's/./\U&/')" s "$mode" ;;
+  *) echo "usage: althyn-startmenu [open|toggle|close] [popup|center|maximized]" >&2; exit 1 ;;
+esac

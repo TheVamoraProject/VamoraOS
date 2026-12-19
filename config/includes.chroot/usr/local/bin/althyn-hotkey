@@ -1,0 +1,111 @@
+#!/bin/sh
+# Althyn hardware key actions, shared by the Wayland compositor and the X11 bar.
+# usage: althyn-hotkey <action> [arg]
+set -u
+
+action="${1:-}"
+
+backlight() {
+  for d in /sys/class/backlight/*; do
+    [ -r "$d/max_brightness" ] && [ -r "$d/brightness" ] && { printf '%s\n' "$d"; return 0; }
+  done
+  return 1
+}
+
+set_brightness() {
+  d="$1" name="$2" value="$3"
+  # logind lets the active session user change the backlight without root.
+  busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+    org.freedesktop.login1.Session SetBrightness ssu backlight "$name" "$value" \
+    >/dev/null 2>&1 && return 0
+  printf '%s\n' "$value" > "$d/brightness" 2>/dev/null
+}
+
+# User-visible message. The Wayland compositor shows its own toast before
+# calling us; this covers the X11 bar (and is harmless on Wayland).
+notify() {
+  summary="$1" body="$2"
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a Althyn "$summary" "$body" >/dev/null 2>&1 && return 0
+  fi
+  if command -v gdbus >/dev/null 2>&1; then
+    gdbus call -e \
+      --dest org.freedesktop.Notifications \
+      --object-path /org/freedesktop/Notifications \
+      --method org.freedesktop.Notifications.Notify \
+      -- "Althyn" 0 "" "$summary" "$body" "[]" "{}" -1 \
+      >/dev/null 2>&1 && return 0
+  fi
+  printf '%s: %s\n' "$summary" "$body" >&2
+  return 1
+}
+
+case "$action" in
+  volume-up)
+    exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+  volume-down)
+    exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+  volume-mute)
+    exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  mic-mute)
+    exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle ;;
+  brightness-up|brightness-down|brightness-state|brightness-set)
+    d="$(backlight)" || exit 0
+    name="${d##*/}"
+    max="$(cat "$d/max_brightness")"
+    cur="$(cat "$d/brightness")"
+    if [ "$action" = brightness-state ]; then
+      printf '%s\n' "$(( cur * 100 / max ))"
+      exit 0
+    fi
+    if [ "$action" = brightness-set ]; then
+      pct="${2:-0}"
+      case "$pct" in ''|*[!0-9]*) exit 2 ;; esac
+      [ "$pct" -lt 1 ] && pct=1
+      [ "$pct" -gt 100 ] && pct=100
+      new="$(( max * pct / 100 ))"
+      [ "$new" -lt 1 ] && new=1
+    else
+      step="$(( max / 20 ))"
+      [ "$step" -lt 1 ] && step=1
+      if [ "$action" = brightness-up ]; then
+        new="$(( cur + step ))"
+        [ "$new" -gt "$max" ] && new="$max"
+      else
+        new="$(( cur - step ))"
+        [ "$new" -lt 1 ] && new=1
+      fi
+    fi
+    set_brightness "$d" "$name" "$new" ;;
+  screenshot)
+    if command -v althyn-screenshot >/dev/null 2>&1; then
+      exec althyn-screenshot
+    fi
+    notify "Screenshot" "Screenshot tool is not installed"
+    exit 127 ;;
+  calculator)
+    if command -v althyn-calc >/dev/null 2>&1; then
+      exec althyn-calc
+    elif command -v vamora-calculator >/dev/null 2>&1; then
+      exec vamora-calculator
+    fi
+    notify "Calculator" "Calculator is not installed"
+    exit 127 ;;
+  copilot)
+    if command -v vamora-ai >/dev/null 2>&1; then
+      exec vamora-ai
+    fi
+    notify "Vamora AI" "Vamora AI is not installed yet"
+    exit 127 ;;
+  screen-cast)
+    # Wayland shows a compositor toast for this; on X11 use the notification
+    # daemon if one is running.
+    notify "Screen cast" "Screen cast key recognised, but casting is not available yet"
+    exit 0 ;;
+  "")
+    echo "usage: althyn-hotkey <volume-up|volume-down|volume-mute|mic-mute|brightness-up|brightness-down|brightness-state|brightness-set PERCENT|screenshot|calculator|copilot|screen-cast>" >&2
+    exit 2 ;;
+  *)
+    echo "althyn-hotkey: unknown action '$action'" >&2
+    exit 2 ;;
+esac

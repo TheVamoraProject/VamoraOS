@@ -10,7 +10,7 @@ binary/
 binary.*
 chroot/
 cache/
-local/
+/local/
 .stage/
 
 # logs
