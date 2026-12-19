@@ -45,8 +45,9 @@ VamoraOS bundles together several sub-projects developed under TheVamoraProject 
 - [x] Live-Build configuration
 - [x] Boot Animation
 - [x] Althyn x11
-- [ ] Althyn Desktop (Wayland)
-- [ ] System applications
+- [x] Althyn Desktop (Wayland)
+- [x] System applications (some of them)
+- [ ] Fix bugs
 - [ ] Documentation
 
 ## ❤️ Contributing
