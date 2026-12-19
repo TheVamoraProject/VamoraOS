@@ -44,7 +44,7 @@ Comment[pt]=Instalar o sistema operacional Vamora
 Comment[ru]=Установить операционную систему Vamora
 Comment[zh_CN]=安装 Vamora 操作系统
 
-Exec=vaminstall
+Exec=althyn-setup --install
 Icon=/etc/VamoraSys/Vamora.png
 Terminal=false
 StartupNotify=true

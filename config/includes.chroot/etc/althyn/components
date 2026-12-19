@@ -1,0 +1,29 @@
+# Checked by the installer before and after installation: the system image must
+# contain all of these, otherwise the install stops instead of producing a
+# half-working VamoraOS. `path` = file must exist, `pkg` = Debian package installed.
+path /usr/local/bin/althyn
+path /usr/local/bin/althyn-core
+path /usr/local/bin/althyn-bar
+path /usr/local/bin/althyn-home
+path /usr/local/bin/althyn-dock
+path /usr/local/bin/althyn-setup
+path /usr/local/bin/althyn-launcher
+path /usr/local/bin/althyn-hotkey
+path /usr/local/bin/althyn-power
+path /usr/local/bin/althyn-error
+path /usr/local/bin/althyn-calc
+path /usr/local/bin/vamora-settings
+path /usr/local/bin/vamorasys
+path /usr/local/bin/vamorasysd
+path /usr/local/bin/vaminfo
+path /usr/share/xsessions/vamora.desktop
+path /usr/share/wayland-sessions/session.vamora.althyn.desktop
+path /etc/VamoraSys/vamora-release
+path /etc/os-release
+path /usr/share/fonts/truetype/inter/Inter-Regular.ttf
+pkg gdm3
+pkg network-manager
+pkg openbox
+pkg picom
+pkg labwc
+pkg swaybg

@@ -1,0 +1,22 @@
+#!/bin/sh
+# GRUB branding for the installed system:
+# - Debian's 10_linux appends " GNU/Linux" to GRUB_DISTRIBUTOR unless it is
+#   Ubuntu (or already ends in GNU/Linux). Teach it that VamoraOS is complete
+#   so the menu entry says just "VamoraOS".
+# - 05_debian_theme skips desktop-base's menu colors when GRUB_BACKGROUND is
+#   set; keep passing them so the menu stays readable over the Althyn wallpaper.
+set -e
+
+if [ -f /etc/grub.d/10_linux ]; then
+	sed -i 's#Ubuntu|\*GNU/Linux)#Ubuntu|VamoraOS|*GNU/Linux)#' /etc/grub.d/10_linux
+fi
+
+if [ -f /etc/grub.d/20_linux_xen ]; then
+	sed -i 's#OS="${GRUB_DISTRIBUTOR} GNU/Linux"#OS="${GRUB_DISTRIBUTOR}"#' /etc/grub.d/20_linux_xen
+fi
+
+if [ -f /etc/grub.d/05_debian_theme ]; then
+	sed -i 's#set_background_image "${GRUB_BACKGROUND}" || set_default_theme#set_background_image "${GRUB_BACKGROUND}" "${COLOR_NORMAL}" "${COLOR_HIGHLIGHT}" || set_default_theme#' /etc/grub.d/05_debian_theme
+fi
+
+exit 0

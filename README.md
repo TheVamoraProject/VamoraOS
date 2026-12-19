@@ -17,7 +17,7 @@ The main repository for VamoraOS Desktop
 
 ## 🚧 Current Status
 
-> ⚠️ **Heads up:** Everything, architecture, features, project structure, naming, and more is expected to change before a stable release. There is no installer yet, so VamoraOS is **not installable** at this stage, and it is **not ready for daily driving!**
+> ⚠️ **Heads up:** Everything, architecture, features, project structure, naming, and more is expected to change before a stable release. The live session includes the Althyn setup and installer, but VamoraOS is still alpha and **not ready for daily driving!**
 
 The repository contains the Live-Build configuration used to build VamoraOS. Additional source code, applications, and documentation will be added as development progresses.
 
@@ -47,6 +47,7 @@ VamoraOS bundles together several sub-projects developed under TheVamoraProject 
 - [x] Althyn x11
 - [x] Althyn Desktop (Wayland)
 - [x] System applications (some of them)
+- [x] System installer (Althyn live setup + OEM first-boot setup)
 - [ ] Fix bugs
 - [ ] Documentation
 

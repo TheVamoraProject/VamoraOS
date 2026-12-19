@@ -1,0 +1,39 @@
+# Needed by the built-in installer (althyn-setup). Drop this file into
+# config/package-lists/ of the VamoraOS live-build tree.
+
+# bootloader: BIOS + UEFI modules (the -bin packages do not conflict), Secure Boot chain
+grub2-common
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+os-prober
+efibootmgr
+
+# disk tools used in the live session
+fdisk
+parted
+dosfstools
+e2fsprogs
+btrfs-progs
+xfsprogs
+ntfs-3g
+exfatprogs
+f2fs-tools
+jfsutils
+util-linux
+rsync
+squashfs-tools
+pciutils
+
+# encryption (live side + installed system's initramfs)
+cryptsetup
+cryptsetup-initramfs
+
+# the installer helper runs with `sudo -n` in the live session
+sudo
+
+# microcode (non-free-firmware is already in LB_ARCHIVE_AREAS)
+intel-microcode
+amd64-microcode
