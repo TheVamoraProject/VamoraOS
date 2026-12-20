@@ -27,9 +27,10 @@ VamoraOS bundles together several sub-projects developed under TheVamoraProject 
 
 | Project | Description | Status |
 |---|---|---|
-| **[Althyn](https://github.com/TheVamoraProject/Althyn)** | Vamora desktop shell | X11 only |
-| **[althyn-live-setup](https://github.com/TheVamoraProject/althyn-live-setup)** | Vamora desktop shell | X11 only |
+| **[Althyn](https://github.com/TheVamoraProject/Althyn)** | Vamora Shell | Wayland & X11 |
+| **[althyn-live-setup](https://github.com/TheVamoraProject/althyn-live-setup)** | setup and Installer | Active |
 | **[VamInfo ](https://github.com/TheVamoraProject/vaminfo)** | System information fetch tool | Active |
+| **[Mosaic](https://github.com/TheVamoraProject/Mosaic)** | Package Manager | Inactive |
 | **[VamoraSys](https://github.com/TheVamoraProject/VamoraSys)** | System settings manager | Active |
 | **[Vano](https://github.com/TheVamoraProject/Vano)** | A helpful assistant | Active |
 
