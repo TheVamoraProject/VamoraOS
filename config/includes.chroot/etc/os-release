@@ -3,7 +3,6 @@ NAME="VamoraOS"
 VERSION_ID="0.4"
 VERSION="Alpha 1"
 VERSION_CODENAME=olympus
-DEBIAN_VERSION_FULL=13.5
 ID=vamora
 HOME_URL="https://vamora.vercel.app/"
 SUPPORT_URL="https://vamora.vercel.app/projects/vamoraos"
