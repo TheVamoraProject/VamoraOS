@@ -23,7 +23,7 @@ The repository contains the Live-Build configuration used to build VamoraOS. Add
 
 ## 🧩 Included Projects
 
-VamoraOS bundles together several sub-projects developed under TheVamoraProject organization:
+VamoraOS bundles together several sub-projects developed under the TheVamoraProject organization:
 
 | Project | Description | Status |
 |---|---|---|
@@ -39,7 +39,7 @@ VamoraOS bundles together several sub-projects developed under TheVamoraProject 
 - 🛠️ Live-Build configuration
 - 📦 Build script
 - ⚙️ Configuration files
-- 📚 Documentation (coming soon)
+- 📚 Documentation
 
 ## 📅 Roadmap
 
