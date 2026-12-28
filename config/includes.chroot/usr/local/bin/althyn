@@ -206,6 +206,10 @@ else
     # D-Bus / systemd activated apps (GNOME Terminal, Nautilus, portals) don't
     # inherit this shell's environment: hand them the compositor's display.
     echo 'command -v dbus-update-activation-environment >/dev/null 2>&1 && dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE'
+    # Droidian: a full-screen Qt window comes out opaque there and would hide
+    # swaybg, so the home screen paints the wallpaper itself.
+    HOME_CMD="althyn-home"
+    [ -d /var/lib/lxc/android ] && HOME_CMD="althyn-home \"--paint-wallpaper=$WALLPAPER\""
     echo "swaybg -i \"$WALLPAPER\" -m fill &"
     if [ -n "$KIOSK" ]; then
       # TV / watch: just the one full-screen UI.
@@ -215,10 +219,10 @@ else
       # Welcome screen first: no status bar, no dock (so no bottom-edge
       # reveal either) until it finishes.
       echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'
-      echo 'althyn-setup; althyn-home & althyn-bar & althyn-dock & wait'
+      echo "althyn-setup; $HOME_CMD & althyn-bar & althyn-dock & wait"
     else
       echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'
-      echo 'althyn-home &'
+      echo "$HOME_CMD &"
       echo 'althyn-bar &'
       echo 'althyn-dock &'
     fi

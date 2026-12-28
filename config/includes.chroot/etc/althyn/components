@@ -11,11 +11,14 @@ path /usr/local/bin/althyn-launcher
 path /usr/local/bin/althyn-hotkey
 path /usr/local/bin/althyn-power
 path /usr/local/bin/althyn-error
+path /usr/local/bin/althyn-lock
 path /usr/local/bin/althyn-calc
 path /usr/local/bin/vamora-settings
+path /usr/local/bin/vamora-ai
 path /usr/local/bin/vamorasys
 path /usr/local/bin/vamorasysd
 path /usr/local/bin/vaminfo
+path /etc/pam.d/althyn-lock
 path /usr/share/xsessions/vamora.desktop
 path /usr/share/wayland-sessions/session.vamora.althyn.desktop
 path /etc/VamoraSys/vamora-release
