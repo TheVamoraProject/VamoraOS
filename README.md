@@ -27,11 +27,14 @@ VamoraOS bundles together several sub-projects developed under the TheVamoraProj
 
 | Project | Description | Status |
 |---|---|---|
-| **[Althyn](https://github.com/TheVamoraProject/Althyn)** | Vamora Shell | Wayland & X11 |
-| **[althyn-live-setup](https://github.com/TheVamoraProject/althyn-live-setup)** | setup and Installer | Active |
+| **[VamoraSys](https://github.com/TheVamoraProject/VamoraSys)** | System manager | Active |
 | **[VamInfo ](https://github.com/TheVamoraProject/vaminfo)** | System information fetch tool | Active |
 | **[Mosaic](https://github.com/TheVamoraProject/Mosaic)** | Package Manager | Inactive |
-| **[VamoraSys](https://github.com/TheVamoraProject/VamoraSys)** | System settings manager | Active |
+| **[Althyn](https://github.com/TheVamoraProject/Althyn)** | Vamora's Shell | Wayland & X11 |
+| **[althyn-live-setup](https://github.com/TheVamoraProject/althyn-live-setup)** | setup and Installer | Active |
+| **[Althyn Files](https://github.com/TheVamoraProject/althyn-files)** | Althyn Files manager | Active |
+| **[Althyn Terminal](https://github.com/TheVamoraProject/althyn-terminal)** | Althyn Terminal emulator | Active |
+| **[Althyn Calculator](https://github.com/TheVamoraProject/althyn-calc)** | Althyn Simple Calculator | Active |
 | **[Vano](https://github.com/TheVamoraProject/Vano)** | A helpful assistant | Active |
 
 ## 📂 Repository Contents
@@ -50,6 +53,8 @@ VamoraOS bundles together several sub-projects developed under the TheVamoraProj
 - [x] Althyn Desktop (Wayland)
 - [x] System applications (some of them)
 - [x] System installer (Althyn live setup + OEM first-boot setup)
+- [x] Lock Screen
+- [ ] Optimizing
 - [ ] Fix bugs
 - [ ] Documentation
 
