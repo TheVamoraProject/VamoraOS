@@ -50,6 +50,6 @@ fi
 # /etc/fonts/conf.d/10-vamora-instrument-sans.conf). includes.chroot dropped
 # both font sets; refresh their caches so fontconfig sees them at first login.
 if command -v fc-cache >/dev/null 2>&1; then
-    fc-cache -f /usr/share/fonts/truetype/inter /usr/share/fonts/truetype/instrument-sans >/dev/null
-    echo "P: font cache refreshed for Inter and Instrument Sans"
+    fc-cache -f /usr/share/fonts/truetype/inter /usr/share/fonts/truetype/instrument-sans /usr/share/fonts/truetype/vamora-clock >/dev/null
+    echo "P: font cache refreshed for Inter, Instrument Sans and Vamora Clock fonts"
 fi
