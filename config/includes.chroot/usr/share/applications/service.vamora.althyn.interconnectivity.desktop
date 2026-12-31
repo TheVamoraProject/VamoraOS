@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Althyn Interconnectivity
-Comment=Your devices, and sharing with the ones nearby
-Exec=vamora-share %F
-Icon=folder-publicshare
-Categories=Network;FileTransfer;
-Terminal=false

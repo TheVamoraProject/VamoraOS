@@ -14,7 +14,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUB_CMDLINE_LINUX=""
 
 # Althyn wallpaper behind the GRUB menu on the installed system.
-GRUB_BACKGROUND="/etc/VamoraSys/wallpapers/background.jpg"
+GRUB_BACKGROUND="/etc/VamoraSys/wallpapers/lock-sky.jpg"
 
 # If your computer has multiple operating systems installed, then you
 # probably want to run os-prober. However, if your computer is a host

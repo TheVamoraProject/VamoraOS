@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "author": "VamoraOS",
+  "version": "1.0.0",
+  "name": "Waves",
+  "type": "dynamic",
+  "description": "Animated waves drawn in the accent colour",
+  "scene": "scene.qml"
+}

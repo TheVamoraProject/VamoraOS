@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Vano
+Comment=Local AI assistant
+Exec=/usr/local/bin/vamora-ai
+Icon=app.vamora.vano
+Terminal=false
+VamoraPackage=app.vamora.ai
+Categories=Utility;
+StartupWMClass=vamora-ai

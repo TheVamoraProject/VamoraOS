@@ -1,8 +1,7 @@
 #!/bin/sh
 # lb hook (normal, runs inside the chroot after packages are installed)
 #
-# Makes Althyn-Dark the default window theme for both WMs this repo ships
-# (labwc in the `althyn` image, Openbox in `althyn-x11`) without touching
+# Makes Althyn-Dark the default Openbox window theme without touching
 # per-user config, so it applies to any user created at boot — including
 # the live session user, who never gets a ~/.config of their own until
 # they change something.
@@ -13,19 +12,6 @@
 set -e
 
 echo "P: Setting Althyn-Dark as the default window theme"
-
-# ── labwc ────────────────────────────────────────────────────────────
-# /etc/xdg/labwc/rc.xml (installs.chroot dropped it there already) is
-# read as the XDG_CONFIG_DIRS fallback whenever a user has no
-# ~/.config/labwc/rc.xml — nothing more to do here, but confirm it landed
-# so a bad includes.chroot path fails the build loudly instead of quietly
-# shipping without a default theme.
-if [ -f /etc/xdg/labwc/rc.xml ]; then
-    echo "P: labwc default rc.xml present"
-else
-    echo "E: /etc/xdg/labwc/rc.xml missing -- check includes.chroot layout" >&2
-    exit 1
-fi
 
 # ── Openbox ──────────────────────────────────────────────────────────
 # The openbox package ships its own /etc/xdg/openbox/rc.xml full of

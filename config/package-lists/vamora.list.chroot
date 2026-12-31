@@ -1,12 +1,7 @@
 # Althyn
 xorg
 openbox
-feh
 picom
-tilix
-nautilus
-labwc
-swaybg
 
 # Wayland
 wayland-protocols
@@ -17,8 +12,6 @@ libwayland-egl1
 libwayland-server0
 libxkbcommon0
 xwayland
-labwc
-swaybg
 
 # Althyn compositor runtime (althyn-core)
 libinput10
@@ -78,6 +71,7 @@ keyboard-configuration
 # Icons 
 hicolor-icon-theme
 adwaita-icon-theme
+breeze-cursor-theme
 
 # Fonts
 fonts-inter

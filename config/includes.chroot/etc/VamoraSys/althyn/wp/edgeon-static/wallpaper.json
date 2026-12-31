@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "type": "adaptive",
+  "name": "Edgeon",
+  "author": "VamoraOS",
+  "version": "1.0.0",
+  "description": "Follows the accent; light, dark, desktop and mobile art",
+  "light": "blue-light.jpg",
+  "dark": "blue-dark.jpg",
+  "accent_variants": [
+    {
+      "name": "Amber",
+      "accent": "#f59e0b",
+      "light": "amber-light.jpg",
+      "dark": "amber-dark.jpg",
+      "light_mobile": "amber-light-mobile.jpg",
+      "dark_mobile": "amber-dark-mobile.jpg"
+    },
+    {
+      "name": "Blue",
+      "accent": "#3b82f6",
+      "light": "blue-light.jpg",
+      "dark": "blue-dark.jpg",
+      "light_mobile": "blue-light-mobile.jpg",
+      "dark_mobile": "blue-dark-mobile.jpg"
+    },
+    {
+      "name": "Emerald",
+      "accent": "#10b981",
+      "light": "emerald-light.jpg",
+      "dark": "emerald-dark.jpg",
+      "light_mobile": "emerald-light-mobile.jpg",
+      "dark_mobile": "emerald-dark-mobile.jpg"
+    },
+    {
+      "name": "Green",
+      "accent": "#22c55e",
+      "light": "green-light.jpg",
+      "dark": "green-dark.jpg",
+      "light_mobile": "green-light-mobile.jpg",
+      "dark_mobile": "green-dark-mobile.jpg"
+    },
+    {
+      "name": "Indigo",
+      "accent": "#6366f1",
+      "light": "indigo-light.jpg",
+      "dark": "indigo-dark.jpg",
+      "light_mobile": "indigo-light-mobile.jpg",
+      "dark_mobile": "indigo-dark-mobile.jpg"
+    },
+    {
+      "name": "Lime",
+      "accent": "#84cc16",
+      "light": "lime-light.jpg",
+      "dark": "lime-dark.jpg",
+      "light_mobile": "lime-light-mobile.jpg",
+      "dark_mobile": "lime-dark-mobile.jpg"
+    },
+    {
+      "name": "Magenta",
+      "accent": "#d946ef",
+      "light": "magenta-light.jpg",
+      "dark": "magenta-dark.jpg",
+      "light_mobile": "magenta-light-mobile.jpg",
+      "dark_mobile": "magenta-dark-mobile.jpg"
+    },
+    {
+      "name": "Orange",
+      "accent": "#f97316",
+      "light": "orange-light.jpg",
+      "dark": "orange-dark.jpg",
+      "light_mobile": "orange-light-mobile.jpg",
+      "dark_mobile": "orange-dark-mobile.jpg"
+    },
+    {
+      "name": "Pink",
+      "accent": "#ec4899",
+      "light": "pink-light.jpg",
+      "dark": "pink-dark.jpg",
+      "light_mobile": "pink-light-mobile.jpg",
+      "dark_mobile": "pink-dark-mobile.jpg"
+    },
+    {
+      "name": "Red",
+      "accent": "#ef4444",
+      "light": "red-light.jpg",
+      "dark": "red-dark.jpg",
+      "light_mobile": "red-light-mobile.jpg",
+      "dark_mobile": "red-dark-mobile.jpg"
+    },
+    {
+      "name": "Rose",
+      "accent": "#f43f5e",
+      "light": "rose-light.jpg",
+      "dark": "rose-dark.jpg",
+      "light_mobile": "rose-light-mobile.jpg",
+      "dark_mobile": "rose-dark-mobile.jpg"
+    },
+    {
+      "name": "Sky",
+      "accent": "#0ea5e9",
+      "light": "sky-light.jpg",
+      "dark": "sky-dark.jpg",
+      "light_mobile": "sky-light-mobile.jpg",
+      "dark_mobile": "sky-dark-mobile.jpg"
+    },
+    {
+      "name": "Slate",
+      "accent": "#64748b",
+      "light": "slate-light.jpg",
+      "dark": "slate-dark.jpg",
+      "light_mobile": "slate-light-mobile.jpg",
+      "dark_mobile": "slate-dark-mobile.jpg"
+    },
+    {
+      "name": "Teal",
+      "accent": "#14b8a6",
+      "light": "teal-light.jpg",
+      "dark": "teal-dark.jpg",
+      "light_mobile": "teal-light-mobile.jpg",
+      "dark_mobile": "teal-dark-mobile.jpg"
+    },
+    {
+      "name": "Violet",
+      "accent": "#8b5cf6",
+      "light": "violet-light.jpg",
+      "dark": "violet-dark.jpg",
+      "light_mobile": "violet-light-mobile.jpg",
+      "dark_mobile": "violet-dark-mobile.jpg"
+    },
+    {
+      "name": "Yellow",
+      "accent": "#eab308",
+      "light": "yellow-light.jpg",
+      "dark": "yellow-dark.jpg",
+      "light_mobile": "yellow-light-mobile.jpg",
+      "dark_mobile": "yellow-dark-mobile.jpg"
+    }
+  ],
+  "custom": {
+    "image": "custom.jpg",
+    "image_mobile": "custom-mobile.jpg"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "type": "dynamic",
+  "name": "Edgeon 3D",
+  "author": "VamoraOS",
+  "version": "1.0.0",
+  "description": "Built-in 3D wallpaper",
+  "scene": "scene.qml",
+  "states": [
+    "aod",
+    "lock",
+    "notif",
+    "home",
+    "settings"
+  ],
+  "accent_param": {
+    "id": "palette",
+    "value": "system"
+  },
+  "params": [
+    {
+      "id": "palette",
+      "label": "Palette",
+      "type": "choice",
+      "default": "ocean",
+      "options": [
+        {
+          "id": "ocean",
+          "label": "Ocean",
+          "swatch": [
+            "#ff9a2e",
+            "#1c74b8"
+          ]
+        },
+        {
+          "id": "magenta",
+          "label": "Magenta",
+          "swatch": [
+            "#e05b8f",
+            "#8a4fe0"
+          ]
+        },
+        {
+          "id": "forest",
+          "label": "Forest",
+          "swatch": [
+            "#5ec27a",
+            "#2f8f4a"
+          ]
+        },
+        {
+          "id": "graphite",
+          "label": "Graphite",
+          "swatch": [
+            "#8a8f98",
+            "#3c3c44"
+          ]
+        },
+        {
+          "id": "system",
+          "label": "System accent",
+          "swatch": []
+        }
+      ]
+    },
+    {
+      "id": "blur",
+      "label": "Blur",
+      "type": "range",
+      "min": 0,
+      "max": 2.2,
+      "default": 1
+    },
+    {
+      "id": "speed",
+      "label": "Float speed",
+      "type": "choice",
+      "default": "normal",
+      "affects_bake": false,
+      "options": [
+        {
+          "id": "slow",
+          "label": "Slow",
+          "value": 0.5
+        },
+        {
+          "id": "normal",
+          "label": "Normal",
+          "value": 1
+        },
+        {
+          "id": "fast",
+          "label": "Fast",
+          "value": 1.8
+        }
+      ]
+    }
+  ]
+}

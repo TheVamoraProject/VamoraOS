@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Files
+Comment=Browse and manage your files
+Exec=/usr/local/bin/althyn-files %F
+Icon=app.vamora.files
+Terminal=false
+VamoraPackage=app.vamora.files
+Categories=System;FileManager;
+MimeType=inode/directory;
+StartupWMClass=althyn-files

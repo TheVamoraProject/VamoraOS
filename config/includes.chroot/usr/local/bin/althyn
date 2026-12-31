@@ -1,8 +1,11 @@
 #!/bin/sh
 #
 # Althyn session launcher.
-#   althyn              -> Wayland session (althyn-core + swaybg)
-#   althyn --run-x11    -> X11 compat session (openbox + feh + picom)
+#   althyn              -> Wayland session (althyn-core + althyn-wp)
+#   althyn --run-x11    -> X11 compat session (openbox + althyn-wp + picom)
+#
+# The wallpaper is althyn-wp (Lock Sky by default). ALTHYN_WALLPAPER=<image|.awp|edgeon>
+# picks another one.
 #
 # althyn-bar, althyn-home, and althyn-dock need to know which
 # protocol to speak for layer-shell placement (pinning/reserving screen
@@ -12,7 +15,7 @@
 #
 # TV and watch (VamoraSys device.form_factor = tv / watch) are not a regular
 # desktop: no bar, home or dock, no first-run setup. Only the base layer runs
-# (X11: openbox + feh + picom, Wayland: althyn-core + swaybg) plus ONE
+# (X11: openbox + althyn-wp + picom, Wayland: althyn-core + althyn-wp) plus ONE
 # full-screen UI, installed separately on purpose:
 #   tv    -> althyn-tv     (X11: althyn-tv --run-x11)
 #   watch -> althyn-watch  (X11: althyn-watch --run-x11)
@@ -39,21 +42,32 @@ for arg in "$@"; do
     --run-x11) RUN_X11=1 ;;
     -h|--help)
       echo "Usage: althyn [--run-x11]"
-      echo "  (no args)     Wayland session (althyn-core + swaybg)"
-      echo "  --run-x11     X11 compat session (openbox + feh + picom)"
+      echo "  (no args)     Wayland session (althyn-core + althyn-wp)"
+      echo "  --run-x11     X11 compat session (openbox + althyn-wp + picom)"
       echo "  TV / watch devices run only althyn-tv / althyn-watch on top of that."
       exit 0
       ;;
   esac
 done
 
-WALLPAPER="/etc/VamoraSys/wallpapers/background.jpg"
+WALLPAPER="/etc/VamoraSys/wallpapers/lock-sky.jpg"
 RUNNER_DIR="$HOME/.VamoraSys/althyn/runner"
 FIRST_RUN_MARKER="$RUNNER_DIR/first-run-done"
 mkdir -p "$RUNNER_DIR"
 
+# Droidian: the home screen paints the wallpaper itself, so no althyn-wp there.
+USE_WP=0
+if command -v althyn-wp >/dev/null 2>&1 && [ ! -d /var/lib/lxc/android ]; then USE_WP=1; fi
+# No argument = restore the last wallpaper chosen; the default (Lock Sky) the first time.
+WP_ARG="${ALTHYN_WALLPAPER:-}"
+# Updated from an older Althyn: bring the remembered wallpaper to its new place.
+OLD_WP="$HOME/.VamoraSys/apps/Althyn/wp/current"
+NEW_WP="$HOME/.VamoraSys/althyn/wp/current"
+if [ ! -s "$NEW_WP" ] && [ -s "$OLD_WP" ]; then mkdir -p "${NEW_WP%/*}" && cp "$OLD_WP" "$NEW_WP"; fi
+
 FIRST_RUN=0
 [ -f "$FIRST_RUN_MARKER" ] || FIRST_RUN=1
+command -v althyn-setup >/dev/null 2>&1 || FIRST_RUN=0   # optional: install.sh no longer ships it
 
 # Device form factor. VamoraSys is the source of truth (same as althyn-common);
 # no vamorasys or no answer means a normal desktop.
@@ -111,12 +125,10 @@ start_homescreen() {
 if [ "$RUN_X11" -eq 1 ]; then
   # ---- X11 session ----
   need openbox-session
-  need feh
   need picom
   if [ -n "$KIOSK" ]; then
     need "$KIOSK"
   else
-    need althyn-setup
     need althyn-bar
     need althyn-home
     need althyn-dock
@@ -136,7 +148,10 @@ if [ "$RUN_X11" -eq 1 ]; then
     exit 1
   fi
 
-  feh --bg-fill "$WALLPAPER" &
+  if [ "$USE_WP" -eq 1 ]; then
+    althyn-wp --x11 ${WP_ARG:+"$WP_ARG"} &
+    sleep 1   # map it before the home screen, so it sits underneath
+  fi
 
   # Compositor: GPU (GLX) first, CPU (xrender) only when GLX is unusable.
   # picom >= 12 refuses to start without an explicit backend and its xrender
@@ -181,11 +196,9 @@ else
   # althyn-core). It takes a startup script (-s) that runs once it is ready.
   COMPOSITOR=althyn-core
   need "$COMPOSITOR"
-  need swaybg
   if [ -n "$KIOSK" ]; then
     need "$KIOSK"
   else
-    need althyn-setup
     need althyn-bar
     need althyn-home
     need althyn-dock
@@ -203,14 +216,23 @@ else
   STARTUP_SCRIPT="$RUNNER_DIR/wayland-startup.sh"
   {
     echo '#!/bin/sh'
-    # D-Bus / systemd activated apps (GNOME Terminal, Nautilus, portals) don't
+    # D-Bus / systemd activated apps (GNOME Terminal, portals) don't
     # inherit this shell's environment: hand them the compositor's display.
     echo 'command -v dbus-update-activation-environment >/dev/null 2>&1 && dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE'
+    # cursor theme for every app (`vamorasys cursor` to change it)
+    XCURSOR_THEME="$(vamorasys settings get appearance.cursor_theme 2>/dev/null || true)"
+    case "$(vamorasys settings get accessibility.cursor_size 2>/dev/null || true)" in
+        2) XCURSOR_SIZE=32 ;; 3) XCURSOR_SIZE=48 ;; 4) XCURSOR_SIZE=64 ;; *) XCURSOR_SIZE=24 ;;
+    esac
+    export XCURSOR_THEME="${XCURSOR_THEME:-breeze_cursors}" XCURSOR_SIZE
+
     # Droidian: a full-screen Qt window comes out opaque there and would hide
-    # swaybg, so the home screen paints the wallpaper itself.
+    # a wallpaper behind it, so the home screen paints the wallpaper itself.
     HOME_CMD="althyn-home"
     [ -d /var/lib/lxc/android ] && HOME_CMD="althyn-home \"--paint-wallpaper=$WALLPAPER\""
-    echo "swaybg -i \"$WALLPAPER\" -m fill &"
+    if [ "$USE_WP" -eq 1 ]; then
+      echo "althyn-wp ${WP_ARG:+\"$WP_ARG\"} &"
+    fi
     if [ -n "$KIOSK" ]; then
       # TV / watch: just the one full-screen UI.
       echo 'command -v vamorasysd >/dev/null 2>&1 && ! pgrep -x vamorasysd >/dev/null && vamorasysd &'

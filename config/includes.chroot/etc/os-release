@@ -1,7 +1,7 @@
 PRETTY_NAME="VamoraOS Olympus"
 NAME="VamoraOS"
-VERSION_ID="0.4"
-VERSION="Alpha 1"
+VERSION_ID="0.4.5"
+VERSION="Alpha 1.5"
 VERSION_CODENAME=olympus
 ID=vamora
 HOME_URL="https://vamora.vercel.app/"

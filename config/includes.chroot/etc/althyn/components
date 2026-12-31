@@ -13,6 +13,8 @@ path /usr/local/bin/althyn-power
 path /usr/local/bin/althyn-error
 path /usr/local/bin/althyn-lock
 path /usr/local/bin/althyn-calc
+path /usr/local/bin/althyn-files
+path /usr/local/bin/althyn-terminal
 path /usr/local/bin/vamora-settings
 path /usr/local/bin/vamora-ai
 path /usr/local/bin/vamorasys
@@ -28,5 +30,3 @@ pkg gdm3
 pkg network-manager
 pkg openbox
 pkg picom
-pkg labwc
-pkg swaybg
